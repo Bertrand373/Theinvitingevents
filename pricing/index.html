@@ -65,6 +65,9 @@
 .rate tfoot th, .rate tfoot td { border-bottom: 0; padding-top: 18px; padding-bottom: 0; }
 .rate tfoot td { font-size: 0.88rem; color: var(--char-2); }
 
+.rate-special { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--wine); color: var(--char-2); }
+.rate-special strong { font-weight: 500; color: var(--wine); }
+.rate-special a { color: var(--char); text-decoration: underline; text-underline-offset: 4px; }
 .rates-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 40px; margin-top: clamp(72px, 9vw, 120px); padding-top: 40px; border-top: 1px solid var(--paper-line); }
 .rates-foot p { margin-top: 10px; max-width: 30em; }
 .rates-foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
@@ -275,6 +278,8 @@
       </div>
     </div>
 
+    <p class="rate-special reveal" data-until="2027-02-01T00:00:00-05:00"><strong>January Special: 50% off Gold</strong> when you book on your first visit and pay in full. Good for December and January. <a href="/contact/?msg=I%27d%20like%20to%20visit%20and%20book%20the%20January%20Special%2C%2050%25%20off%20the%20Gold%20package.">Schedule your visit</a></p>
+
     <div class="rates-foot reveal">
       <div>
         <h3 class="h3">Build an estimate</h3>
@@ -469,7 +474,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/global.js?v=20261029c"></script>
+<script src="/assets/js/global.js?v=20261206"></script>
 <script>
 // Room switcher: tabs when JS runs, all three rooms stacked without it. Deep links work: /pricing/#studio-78
 (function () {

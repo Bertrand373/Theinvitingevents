@@ -24,6 +24,9 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
+  // Seasonal notes take themselves down
+  document.querySelectorAll('[data-until]').forEach(el => { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); });
+
   // Nav turns solid once the page scrolls (or immediately on pages without a photo hero)
   const nav = document.querySelector('.nav');
   const alwaysSolid = nav && nav.hasAttribute('data-solid');

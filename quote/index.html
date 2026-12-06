@@ -521,6 +521,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold); outline-offs
       : 'The posted rate for your choices. Robert confirms final pricing when you talk.';
     var notes = [];
     if (!e.lounge) notes.push('<li>' + (S.ti === 'Gold' ? 'We handle setup, service and cleanup within your 6 hours.' : 'You handle setup, decorating and cleanup within your 8 hours.') + '</li>');
+    if (!e.lounge && !e.over && S.ti === 'Gold' && Date.now() < Date.parse('2027-02-01T00:00:00-05:00')) notes.push('<li class="oc">January Special: 50% off Gold when you book on your first visit and pay in full. Good for December and January. This estimate shows the regular rate.</li>');
     if (S.ev === 'Wedding') notes.push('<li class="oc">Ask Robert about time for the ceremony.</li>');
     if (e.lounge) notes.push('<li>Kitchen access costs extra.</li>');
     notes.push('<li>A $300 refundable security deposit is required with every booking.</li>');

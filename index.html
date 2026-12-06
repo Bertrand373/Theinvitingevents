@@ -32,6 +32,30 @@
 .quote-toggle svg { fill: currentColor; }
 .quote-toggle .i-play, .quote-toggle.is-paused .i-pause { display: none; }
 .quote-toggle.is-paused .i-play { display: inline; }
+/* Seasonal special: its own first screen, removed by the script under it once data-until passes */
+.special { position: relative; min-height: 88vh; min-height: 88svh; display: flex; align-items: center; overflow: hidden; text-align: center; background: radial-gradient(90% 70% at 50% 0%, #17110e 0%, #0d0b0a 60%, #090706 100%); }
+.special canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+.special::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(44% 46% at 50% 56%, rgba(9,7,6,0.6), rgba(9,7,6,0)), linear-gradient(180deg, rgba(9,7,6,0) 78%, #090706 100%); }
+.special__in { position: relative; z-index: 1; padding-top: calc(var(--nav-h) + 24px); padding-bottom: 40px; }
+.special .eyebrow { color: var(--gold); }
+.special .eyebrow::after { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+.special__offer { margin-top: 10px; font-family: var(--serif); font-weight: 400; line-height: 1.1; color: var(--ivory); font-variant-numeric: lining-nums; }
+.special__big { display: block; padding: 0 0.06em 0.3em; margin-bottom: -0.2em; font-size: clamp(6rem, 18.5vw, 16.5rem); line-height: 0.92; letter-spacing: -0.035em; background: linear-gradient(105deg, #b08a55 0%, #e9d3a6 22%, #c9a978 38%, #fbf0d6 50%, #c9a978 62%, #e3c995 80%, #a8824e 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 9s var(--ease) infinite alternate; }
+.special__big em { font-style: italic; padding-right: 0.05em; }
+.special__what { display: block; position: relative; font-size: clamp(1.9rem, 4.2vw, 3.5rem); }
+.special__terms { margin: 22px auto 0; max-width: 27em; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.65; color: var(--ivory-80); }
+.special__terms span { display: block; }
+.special .hero__actions { justify-content: center; margin-top: 34px; }
+@keyframes foil { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.special + .hero { margin-top: -1px; }
+.special + .hero .hero__media::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 34%; background: linear-gradient(180deg, #090706, rgba(9,7,6,0)); }
+@media (max-width: 759px) {
+  .special { align-items: flex-end; }
+  .special__big { font-size: clamp(5.6rem, 28.5vw, 9rem); }
+  .special__in { padding-top: calc(var(--nav-h) + 24svh); padding-bottom: 44px; }
+  .special::after { background: linear-gradient(180deg, rgba(9,7,6,0) 34%, rgba(9,7,6,0.7) 56%, #090706 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .special__big { animation: none; background-position: 50% 0; } }
 </style>
 <script type="application/ld+json">
 {
@@ -87,6 +111,21 @@
 </div>
 
 <main id="main">
+
+<!-- JANUARY SPECIAL (shows until the end of January, then takes itself down) -->
+<section class="special" data-until="2027-02-01T00:00:00-05:00" aria-label="January Special">
+  <canvas data-fireworks aria-hidden="true"></canvas>
+  <div class="wrap special__in">
+    <span class="eyebrow">Our January Special is back</span>
+    <h2 class="special__offer"><span class="special__big">50% <em>off</em></span> <span class="special__what">the Gold package</span></h2>
+    <p class="special__terms"><span>Book on your first visit and pay in full.</span> <span>Good for December and January.</span></p>
+    <div class="hero__actions">
+      <a href="/contact/?msg=I%27d%20like%20to%20visit%20and%20book%20the%20January%20Special%2C%2050%25%20off%20the%20Gold%20package." class="btn btn--wine">Schedule your visit</a>
+      <a href="/pricing/#included" class="link">See what Gold includes</a>
+    </div>
+  </div>
+  <script>(function (el) { if (Date.now() >= Date.parse(el.dataset.until)) el.remove(); })(document.currentScript.parentElement);</script>
+</section>
 
 <!-- HERO -->
 <section class="hero">
@@ -350,7 +389,8 @@
   </div>
 </footer>
 
-<script src="/assets/js/global.js?v=20261029c"></script>
+<script src="/assets/js/fireworks.js?v=20261206" defer></script>
+<script src="/assets/js/global.js?v=20261206"></script>
 <script>
 // Google reviews: live from the reviews worker when it answers, otherwise these real reviews from Google
 (function () {

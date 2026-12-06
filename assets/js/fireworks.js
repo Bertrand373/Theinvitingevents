@@ -18,8 +18,7 @@
   function aim() {
     turn++;
     if (W < 760) return { x: W * [0.3, 0.74, 0.5][turn % 3] + rand(-16, 16), y: H * rand(0.15, 0.27) };
-    const side = turn % 2 ? rand(0.12, 0.24) : rand(0.76, 0.88);
-    return { x: W * (turn % 5 === 0 ? rand(0.42, 0.58) : side), y: H * (turn % 5 === 0 ? rand(0.14, 0.2) : rand(0.2, 0.44)) };
+    return { x: W * (turn % 2 ? rand(0.07, 0.15) : rand(0.85, 0.93)), y: H * rand(0.2, 0.46) };
   }
 
   function launch() {
@@ -88,7 +87,7 @@
       let a = Math.pow(1 - k, 1.3);
       if (s.twinkle && k > 0.45) a *= Math.random() < 0.35 ? 1.5 : 0.25;
       // White hot, then champagne, then ember
-      const c = k < 0.12 ? '255,246,224' : k < 0.5 ? '236,205,148' : k < 0.78 ? '208,164,100' : '160,104,58';
+      const c = k < 0.12 ? '255,228,178' : k < 0.5 ? '236,205,148' : k < 0.78 ? '208,164,100' : '160,104,58';
       line(s.px, s.py, s.x, s.y, 'rgba(' + c + ',' + Math.min(a, 1).toFixed(3) + ')', s.size);
       return true;
     });
@@ -99,7 +98,7 @@
     if (w === W && Math.abs(h - H) < 120) return false;
     W = w; H = h;
     unit = Math.min(1.15, Math.max(0.5, Math.min(W / 1300, H / 760) + (W < 760 ? 0.22 : 0)));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2600000 / (W * H)));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1500000 / (W * H)));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -108,12 +107,12 @@
   }
   // Open mid-show: two shells already in the sky
   function open() {
-    [0.95, 0.35].forEach(age => {
+    [33, 27].forEach(steps => {
       const to = aim();
       ctx.globalCompositeOperation = 'lighter';
       burst(to.x, to.y);
       wait = 99;
-      for (let i = 0; i < age * 60 * 0.62; i++) step();
+      for (let i = 0; i < steps; i++) step();
     });
     wait = 0.2;
   }

@@ -40,14 +40,14 @@
 .special .eyebrow { color: var(--gold); }
 .special .eyebrow::after { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
 .special__offer { margin-top: 10px; font-family: var(--serif); font-weight: 400; line-height: 1.1; color: var(--ivory); font-variant-numeric: lining-nums; }
-.special__big { display: block; padding: 0 0.06em 0.3em; margin-bottom: -0.2em; font-size: clamp(6rem, 18.5vw, 16.5rem); line-height: 0.92; letter-spacing: -0.035em; background: linear-gradient(105deg, #b08a55 0%, #e9d3a6 22%, #c9a978 38%, #fbf0d6 50%, #c9a978 62%, #e3c995 80%, #a8824e 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 9s var(--ease) infinite alternate; }
+.special__big { display: block; padding: 0 0.06em 0.3em; margin-bottom: -0.08em; font-size: clamp(6rem, 18.5vw, 16.5rem); line-height: 0.92; letter-spacing: -0.035em; background: linear-gradient(105deg, #b08a55 0%, #e9d3a6 22%, #c9a978 38%, #fbf0d6 50%, #c9a978 62%, #e3c995 80%, #a8824e 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: foil 9s var(--ease) infinite alternate; }
 .special__big em { font-style: italic; padding-right: 0.05em; }
 .special__what { display: block; position: relative; font-size: clamp(1.9rem, 4.2vw, 3.5rem); }
 .special__terms { margin: 22px auto 0; max-width: 27em; font-size: clamp(1.02rem, 1.4vw, 1.2rem); line-height: 1.65; color: var(--ivory-80); }
 .special__terms span { display: block; }
 .special .hero__actions { justify-content: center; margin-top: 34px; }
 @keyframes foil { from { background-position: 100% 0; } to { background-position: 0 0; } }
-.special + .hero { margin-top: -1px; }
+.special + .hero { margin-top: -1px; background: #090706; }
 .special + .hero .hero__media::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 34%; background: linear-gradient(180deg, #090706, rgba(9,7,6,0)); }
 @media (max-width: 759px) {
   .special { align-items: flex-end; }
@@ -389,7 +389,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/fireworks.js?v=20261206" defer></script>
+<script src="/assets/js/fireworks.js?v=20261206c" defer></script>
 <script src="/assets/js/global.js?v=20261206"></script>
 <script>
 // Google reviews: live from the reviews worker when it answers, otherwise these real reviews from Google
